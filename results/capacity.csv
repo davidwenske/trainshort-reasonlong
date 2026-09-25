@@ -1,0 +1,9 @@
+read,codebook,codes,computed,probed_seed0,probed_seed1,probed_seed2
+presence,possession people,12,2,2,2,2
+presence,possession people and item names,352,2,2,3,2
+presence,CLUTRR count totals,181,2,3,2,3
+presence,CLUTRR label states,21,2,2,2,2
+presence,NoRA concepts,256,2,3,2,3
+presence,NoRA concepts,1024,2,2,3,3
+argmax,possession characters,128,12,12,11,12
+argmax,possession people (capacity-mismatch ablation),12,15,14,15,12

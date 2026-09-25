@@ -1,0 +1,429 @@
+nibling_of(X,Y) :- aunt_or_uncle_of(Y,X), X != Y.
+sibling_in_law_of(X,Y) :- brother_in_law_of(X,Y), X != Y.
+living_in_same_place(X,Y) :- colleague_of(X,Y), X != Y.
+living_in_same_place(X,Y) :- colleague_of(Y,X), X != Y.
+child_of(X,Y) :- daughter_of(X,Y), X != Y.
+parent_in_law_of(X,Y) :- father_in_law_of(X,Y), X != Y.
+grandparent_of(X,Y) :- grandchild_of(Y,X), X != Y.
+grandchild_of(X,Y) :- grandparent_of(Y,X), X != Y.
+colleague_of(X,X) :- is_person(X).
+living_in_same_place(X,X) :- is_person(X).
+living_in_same_place(X,Y) :- living_in_same_place(Y,X), X != Y.
+grandfather_of(X,Y) :- maternal_grandfather_of(X,Y), X != Y.
+grandparent_of(X,Y) :- maternal_grandfather_of(X,Y), X != Y.
+maternal_grandparent_of(X,Y) :- maternal_grandfather_of(X,Y), X != Y.
+grandparent_of(X,Y) :- maternal_grandparent_of(X,Y), X != Y.
+grandchild_of(X,Y) :- maternal_grandparent_of(Y,X), X != Y.
+aunt_or_uncle_of(X,Y) :- nibling_of(Y,X), X != Y.
+aunt_or_uncle_of(X,Y) :- paternal_aunt_of(X,Y), X != Y.
+grandparent_of(X,Y) :- paternal_grandfather_of(X,Y), X != Y.
+paternal_grandparent_of(X,Y) :- paternal_grandfather_of(X,Y), X != Y.
+grandparent_of(X,Y) :- paternal_grandmother_of(X,Y), X != Y.
+paternal_grandparent_of(X,Y) :- paternal_grandmother_of(X,Y), X != Y.
+sibling_of(X,Y) :- sibling_of(Y,X), X != Y.
+sibling_of(X,Y) :- sister_of(Y,X), X != Y.
+nibling_of(X,Y) :- uncle_of(Y,X), X != Y.
+aunt_or_uncle_of(X,Y) :- aunt_of(X,Y), is_person(Y), X != Y.
+wife_of(X,Y) :- aunt_of(X,Z), spouse_of(Y,X), X != Y, Z != X, Z != Y.
+nibling_of(X,Y) :- aunt_of(Y,X), is_person(Y), X != Y.
+uncle_of(X,Y) :- aunt_or_uncle_of(X,Y), brother_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- aunt_or_uncle_of(Y,X), is_male(X), X != Y.
+niece_of(X,Y) :- aunt_or_uncle_of(Y,X), paternal_grandmother_of(X,Z), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- brother_in_law_of(X,Z), brother_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+sibling_in_law_of(X,Y) :- brother_in_law_of(Y,X), is_person(X), X != Y.
+sibling_of(X,Y) :- brother_of(X,Y), is_person(X), X != Y.
+grandson_of(X,Y) :- brother_of(X,Z), grandmother_of(Y,X), X != Y, Z != X, Z != Y.
+maternal_grandfather_of(X,Y) :- brother_of(X,Z), maternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- brother_of(X,Z), nibling_of(X,Y), X != Y, Z != X, Z != Y.
+sibling_of(X,Y) :- brother_of(Y,X), is_person(Y), X != Y.
+daughter_in_law_of(X,Y) :- child_in_law_of(X,Y), daughter_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- child_in_law_of(X,Y), grandfather_of(X,Z), X != Y, Z != X, Z != Y.
+daughter_in_law_of(X,Y) :- child_in_law_of(X,Y), is_female(X), X != Y.
+father_in_law_of(X,Y) :- child_in_law_of(Y,X), is_male(X), X != Y.
+parent_in_law_of(X,Y) :- child_in_law_of(Y,X), is_person(Y), X != Y.
+mother_in_law_of(X,Y) :- child_in_law_of(Y,X), maternal_grandmother_of(X,Z), X != Y, Z != X, Z != Y.
+mother_in_law_of(X,Y) :- child_in_law_of(Y,X), sister_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+son_of(X,Y) :- child_of(X,Y), is_male(X), X != Y.
+parent_of(X,Y) :- child_of(Y,X), is_person(Y), X != Y.
+aunt_of(X,Y) :- daughter_in_law_of(X,Z), niece_of(Y,X), X != Y, Z != X, Z != Y.
+mother_in_law_of(X,Y) :- daughter_in_law_of(X,Z), parent_in_law_of(X,Y), X != Y, Z != X, Z != Y.
+paternal_aunt_of(X,Y) :- daughter_in_law_of(X,Z), paternal_aunt_or_uncle_of(X,Y), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- father_in_law_of(X,Z), parent_in_law_of(X,Y), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- father_in_law_of(X,Z), sibling_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+child_in_law_of(X,Y) :- father_in_law_of(Y,X), is_person(Y), X != Y.
+granddaughter_of(X,Y) :- grandchild_of(X,Y), is_female(X), X != Y.
+granddaughter_of(X,Y) :- grandchild_of(X,Y), mother_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- grandchild_of(Y,X), husband_of(X,Z), X != Y, Z != X, Z != Y.
+grandchild_of(X,Y) :- granddaughter_of(X,Y), is_person(Y), X != Y.
+maternal_aunt_of(X,Y) :- granddaughter_of(X,Z), maternal_aunt_or_uncle_of(X,Y), X != Y, Z != X, Z != Y.
+mother_in_law_of(X,Y) :- granddaughter_of(X,Z), son_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+grandparent_of(X,Y) :- granddaughter_of(Y,X), is_person(Y), X != Y.
+grandparent_of(X,Y) :- grandfather_of(X,Y), is_person(X), X != Y.
+maternal_grandfather_of(X,Y) :- grandfather_of(X,Y), maternal_grandparent_of(X,Y), X != Y.
+husband_of(X,Y) :- grandfather_of(X,Z), husband_of(Y,X), X != Y, Z != X, Z != Y.
+grandmother_of(X,Y) :- grandparent_of(X,Y), is_female(X), X != Y.
+grandmother_of(X,Y) :- grandparent_of(X,Y), sister_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+granddaughter_of(X,Y) :- grandparent_of(Y,X), niece_of(X,Z), X != Y, Z != X, Z != Y.
+grandchild_of(X,Y) :- grandson_of(X,Y), is_person(Y), X != Y.
+grandparent_of(X,Y) :- grandson_of(Y,X), is_person(Y), X != Y.
+spouse_of(X,Y) :- husband_of(X,Y), is_person(Y), X != Y.
+uncle_of(X,Y) :- husband_of(X,Z), nephew_of(Y,X), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- husband_of(X,Z), parent_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+paternal_uncle_of(X,Y) :- husband_of(X,Z), paternal_aunt_or_uncle_of(X,Y), X != Y, Z != X, Z != Y.
+spouse_of(X,Y) :- husband_of(Y,X), is_person(Y), X != Y.
+grandmother_of(X,Y) :- is_female(X), maternal_grandparent_of(X,Y), X != Y.
+maternal_grandmother_of(X,Y) :- is_female(X), maternal_grandparent_of(X,Y), X != Y.
+niece_of(X,Y) :- is_female(X), nibling_of(X,Y), X != Y.
+aunt_of(X,Y) :- is_female(X), nibling_of(Y,X), X != Y.
+mother_in_law_of(X,Y) :- is_female(X), parent_in_law_of(X,Y), X != Y.
+sister_in_law_of(X,Y) :- is_female(X), sibling_in_law_of(X,Y), X != Y.
+maternal_grandfather_of(X,Y) :- is_male(X), maternal_grandparent_of(X,Y), X != Y.
+paternal_uncle_of(X,Y) :- is_male(X), paternal_aunt_or_uncle_of(X,Y), X != Y.
+brother_of(X,Y) :- is_male(X), sibling_of(X,Y), X != Y.
+aunt_of(X,Y) :- is_person(X), maternal_aunt_of(X,Y), X != Y.
+maternal_aunt_or_uncle_of(X,Y) :- is_person(X), maternal_aunt_of(X,Y), X != Y.
+maternal_grandparent_of(X,Y) :- is_person(X), maternal_grandmother_of(X,Y), X != Y.
+aunt_or_uncle_of(X,Y) :- is_person(X), maternal_uncle_of(X,Y), X != Y.
+child_in_law_of(X,Y) :- is_person(X), mother_in_law_of(Y,X), X != Y.
+aunt_or_uncle_of(X,Y) :- is_person(X), nephew_of(Y,X), X != Y.
+nibling_of(X,Y) :- is_person(X), niece_of(X,Y), X != Y.
+paternal_aunt_or_uncle_of(X,Y) :- is_person(X), paternal_aunt_of(X,Y), X != Y.
+aunt_or_uncle_of(X,Y) :- is_person(X), paternal_aunt_or_uncle_of(X,Y), X != Y.
+nibling_of(X,Y) :- is_person(X), paternal_aunt_or_uncle_of(Y,X), X != Y.
+aunt_or_uncle_of(X,Y) :- is_person(X), paternal_uncle_of(X,Y), X != Y.
+paternal_aunt_or_uncle_of(X,Y) :- is_person(X), paternal_uncle_of(X,Y), X != Y.
+living_in_same_place(X,Y) :- is_person(X), school_mates_with(X,Y), X != Y.
+living_in_same_place(X,Y) :- is_person(X), school_mates_with(Y,X), X != Y.
+school_mates_with(X,Y) :- is_person(X), school_mates_with(Y,X), X != Y.
+sibling_in_law_of(X,Y) :- is_person(X), sister_in_law_of(X,Y), X != Y.
+sibling_in_law_of(X,Y) :- is_person(X), sister_in_law_of(Y,X), X != Y.
+spouse_of(X,Y) :- is_person(X), spouse_of(Y,X), X != Y.
+aunt_or_uncle_of(X,Y) :- is_person(X), uncle_of(X,Y), X != Y.
+aunt_or_uncle_of(X,Y) :- is_person(Y), maternal_aunt_of(X,Y), X != Y.
+maternal_aunt_or_uncle_of(X,Y) :- is_person(Y), maternal_uncle_of(X,Y), X != Y.
+uncle_of(X,Y) :- is_person(Y), maternal_uncle_of(X,Y), X != Y.
+parent_in_law_of(X,Y) :- is_person(Y), mother_in_law_of(X,Y), X != Y.
+aunt_or_uncle_of(X,Y) :- is_person(Y), niece_of(Y,X), X != Y.
+child_in_law_of(X,Y) :- is_person(Y), parent_in_law_of(Y,X), X != Y.
+aunt_of(X,Y) :- is_person(Y), paternal_aunt_of(X,Y), X != Y.
+grandmother_of(X,Y) :- is_person(Y), paternal_grandmother_of(X,Y), X != Y.
+sibling_in_law_of(X,Y) :- is_person(Y), sibling_in_law_of(Y,X), X != Y.
+parent_in_law_of(X,Y) :- is_person(Y), son_in_law_of(Y,X), X != Y.
+spouse_of(X,Y) :- living_in(X,Z), wife_of(X,Y), X != Y, Z != X, Z != Y.
+living_in(X,Y) :- living_in(Z,Y), living_in_same_place(X,Z), X != Y, Z != X, Z != Y.
+living_in(X,Y) :- living_in(Z,Y), living_in_same_place(Z,X), X != Y, Z != X, Z != Y.
+child_of(X,Y) :- living_in_same_place(Z,X), parent_of(Y,X), X != Y, Z != X, Z != Y.
+maternal_aunt_of(X,Y) :- maternal_aunt_or_uncle_of(X,Y), sister_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_aunt_of(X,Y) :- maternal_aunt_or_uncle_of(X,Y), wife_of(X,Z), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- maternal_grandmother_of(X,Z), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+maternal_grandmother_of(X,Y) :- maternal_grandparent_of(X,Y), sister_of(X,Z), X != Y, Z != X, Z != Y.
+paternal_grandmother_of(X,Y) :- mother_in_law_of(X,Z), paternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+mother_in_law_of(X,Y) :- niece_of(X,Z), son_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- parent_in_law_of(Y,X), paternal_uncle_of(X,Z), X != Y, Z != X, Z != Y.
+wife_of(X,Y) :- sister_in_law_of(X,Z), spouse_of(X,Y), X != Y, Z != X, Z != Y.
+husband_of(X,Y) :- spouse_of(Y,X), uncle_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_aunt_or_uncle_of(X,Y) :- aunt_of(X,Y), grandchild_of(Y,Z), no_daughters(Z), X != Y, Z != X, Z != Y.
+maternal_aunt_of(X,Y) :- aunt_of(X,Y), grandmother_of(Z,Y), maternal_aunt_or_uncle_of(X,Y), X != Y, Z != X, Z != Y.
+paternal_aunt_of(X,Y) :- aunt_of(X,Y), nephew_of(Y,X), no_sisters(X), X != Y.
+niece_of(X,Y) :- aunt_of(X,Z), aunt_or_uncle_of(Y,X), is_person(Z), X != Y, Z != X, Z != Y.
+mother_in_law_of(X,Y) :- aunt_of(X,Z), child_in_law_of(Y,X), is_person(X), X != Y, Z != X, Z != Y.
+paternal_grandmother_of(X,Y) :- aunt_of(X,Z), is_female(Z), paternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- aunt_of(X,Z), is_male(Z), sibling_of(X,Y), X != Y, Z != X, Z != Y.
+maternal_aunt_of(X,Y) :- aunt_of(X,Z), is_person(Y), maternal_aunt_or_uncle_of(X,Y), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- aunt_of(X,Z), is_person(Y), nephew_of(Y,X), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- aunt_of(X,Z), is_person(Y), niece_of(Y,X), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- aunt_of(X,Z), is_person(Y), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+maternal_grandmother_of(X,Y) :- aunt_of(X,Z), is_person(Z), maternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+daughter_in_law_of(X,Y) :- aunt_of(X,Z), is_person(Z), parent_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+paternal_aunt_of(X,Y) :- aunt_of(X,Z), nibling_of(Y,X), paternal_aunt_or_uncle_of(X,Y), X != Y, Z != X, Z != Y.
+sister_in_law_of(X,Y) :- aunt_of(X,Z), nibling_of(Z,X), sibling_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- aunt_of(X,Z), niece_of(Z,X), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- aunt_of(Y,X), aunt_or_uncle_of(Y,X), brother_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- aunt_of(Y,X), is_person(Y), nephew_of(X,Z), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- aunt_of(Z,X), grandparent_of(X,Y), nephew_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_aunt_of(X,Y) :- aunt_of(Z,X), maternal_aunt_or_uncle_of(X,Y), niece_of(X,Z), X != Y, Z != X, Z != Y.
+uncle_of(X,Y) :- aunt_or_uncle_of(X,Y), child_in_law_of(X,Z), son_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_uncle_of(X,Y) :- aunt_or_uncle_of(X,Y), father_in_law_of(X,Z), maternal_aunt_or_uncle_of(X,Y), X != Y, Z != X, Z != Y.
+uncle_of(X,Y) :- aunt_or_uncle_of(X,Y), father_in_law_of(X,Z), nibling_of(Y,X), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- aunt_or_uncle_of(X,Y), granddaughter_of(X,Z), grandparent_of(Z,X), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- aunt_or_uncle_of(X,Y), granddaughter_of(X,Z), is_female(Y), X != Y, Z != X, Z != Y.
+uncle_of(X,Y) :- aunt_or_uncle_of(X,Y), husband_of(X,Z), husband_of(Z,X), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- aunt_or_uncle_of(X,Y), is_female(X), is_person(X), X != Y.
+paternal_aunt_of(X,Y) :- aunt_or_uncle_of(X,Y), is_female(X), no_sisters(X), X != Y.
+uncle_of(X,Y) :- aunt_or_uncle_of(X,Y), is_male(X), is_person(Y), X != Y.
+maternal_aunt_or_uncle_of(X,Y) :- aunt_or_uncle_of(X,Y), is_person(Y), no_brothers(X), X != Y.
+paternal_aunt_or_uncle_of(X,Y) :- aunt_or_uncle_of(X,Y), is_person(Y), no_sisters(X), X != Y.
+aunt_of(X,Y) :- aunt_or_uncle_of(X,Y), is_person(Y), paternal_grandmother_of(X,Z), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- aunt_or_uncle_of(X,Y), is_person(Z), maternal_aunt_of(X,Z), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- aunt_or_uncle_of(X,Y), is_person(Z), sister_of(X,Z), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- aunt_or_uncle_of(X,Y), nibling_of(X,Z), niece_of(X,Z), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- aunt_or_uncle_of(X,Y), paternal_aunt_of(X,Z), paternal_aunt_or_uncle_of(X,Z), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- aunt_or_uncle_of(X,Y), spouse_of(Z,X), wife_of(X,Z), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- aunt_or_uncle_of(X,Z), mother_in_law_of(Y,X), uncle_of(X,Z), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- aunt_or_uncle_of(Y,X), brother_in_law_of(X,Z), is_person(Z), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- aunt_or_uncle_of(Y,X), daughter_in_law_of(X,Z), parent_in_law_of(Z,X), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- aunt_or_uncle_of(Y,X), daughter_of(X,Z), is_person(Y), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- aunt_or_uncle_of(Y,X), granddaughter_of(X,Z), maternal_aunt_or_uncle_of(Y,X), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- aunt_or_uncle_of(Y,X), grandfather_of(X,Z), nibling_of(X,Y), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- aunt_or_uncle_of(Y,X), grandmother_of(X,Z), no_sons(X), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- aunt_or_uncle_of(Y,X), husband_of(X,Z), is_person(Z), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- aunt_or_uncle_of(Y,X), is_female(X), is_person(X), X != Y.
+niece_of(X,Y) :- aunt_or_uncle_of(Y,X), is_female(Z), sister_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- aunt_or_uncle_of(Y,X), is_person(Z), wife_of(X,Z), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- aunt_or_uncle_of(Y,X), niece_of(X,Z), no_sons(Z), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- aunt_or_uncle_of(Z,X), nephew_of(X,Z), nibling_of(X,Y), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- aunt_or_uncle_of(Z,X), nephew_of(X,Z), parent_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- aunt_or_uncle_of(Z,X), nibling_of(X,Y), niece_of(X,Z), X != Y, Z != X, Z != Y.
+grandson_of(X,Y) :- brother_in_law_of(X,Z), grandchild_of(X,Y), is_person(Z), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- brother_in_law_of(X,Z), grandchild_of(Y,X), is_person(Z), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- brother_in_law_of(X,Z), granddaughter_of(Y,X), grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- brother_in_law_of(X,Z), is_male(Y), uncle_of(Y,X), X != Y, Z != X, Z != Y.
+maternal_uncle_of(X,Y) :- brother_in_law_of(X,Z), is_person(X), maternal_aunt_or_uncle_of(X,Y), X != Y, Z != X, Z != Y.
+husband_of(X,Y) :- brother_in_law_of(X,Z), is_person(Z), spouse_of(Y,X), X != Y, Z != X, Z != Y.
+brother_of(X,Y) :- brother_in_law_of(X,Z), sibling_in_law_of(X,Z), sibling_of(X,Y), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- brother_in_law_of(X,Z), sibling_in_law_of(X,Z), sister_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+sister_in_law_of(X,Y) :- brother_in_law_of(Y,X), is_person(Z), sister_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+brother_of(X,Y) :- brother_in_law_of(Y,Z), husband_of(X,Z), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+brother_of(X,Y) :- brother_of(X,Z), brother_of(Y,X), is_person(Z), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- brother_of(X,Z), child_in_law_of(X,Y), sibling_of(Z,X), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- brother_of(X,Z), child_in_law_of(Y,X), sibling_of(X,Z), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- brother_of(X,Z), grandchild_of(Y,X), is_person(X), X != Y, Z != X, Z != Y.
+grandson_of(X,Y) :- brother_of(X,Z), grandfather_of(Y,X), is_person(Y), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- brother_of(X,Z), is_female(Y), parent_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+brother_of(X,Y) :- brother_of(X,Z), is_male(Z), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+paternal_grandfather_of(X,Y) :- brother_of(X,Z), is_person(Y), paternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- brother_of(X,Z), is_person(Y), sibling_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- brother_of(X,Z), is_person(Z), paternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- brother_of(X,Z), is_person(Z), son_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- brother_of(Y,X), grandchild_of(X,Z), granddaughter_of(X,Z), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- brother_of(Y,X), grandmother_of(X,Z), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- brother_of(Y,X), is_person(Y), mother_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+brother_of(X,Y) :- brother_of(Y,X), sibling_of(X,Y), son_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- child_in_law_of(X,Y), father_in_law_of(X,Z), is_person(Z), X != Y, Z != X, Z != Y.
+daughter_in_law_of(X,Y) :- child_in_law_of(X,Y), father_in_law_of(Y,X), granddaughter_of(X,Z), X != Y, Z != X, Z != Y.
+daughter_in_law_of(X,Y) :- child_in_law_of(X,Y), grandchild_of(Z,X), grandmother_of(X,Z), X != Y, Z != X, Z != Y.
+daughter_in_law_of(X,Y) :- child_in_law_of(X,Y), granddaughter_of(X,Z), is_person(Y), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- child_in_law_of(X,Y), grandson_of(X,Z), is_person(Y), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- child_in_law_of(X,Y), is_male(X), is_person(X), X != Y.
+daughter_in_law_of(X,Y) :- child_in_law_of(X,Y), is_person(X), mother_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+daughter_in_law_of(X,Y) :- child_in_law_of(X,Y), is_person(X), wife_of(X,Z), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- child_in_law_of(X,Y), is_person(Z), maternal_uncle_of(X,Z), X != Y, Z != X, Z != Y.
+daughter_in_law_of(X,Y) :- child_in_law_of(X,Y), niece_of(X,Z), parent_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+daughter_in_law_of(X,Y) :- child_in_law_of(X,Y), parent_in_law_of(Y,X), sister_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- child_in_law_of(X,Z), daughter_in_law_of(X,Z), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+maternal_grandfather_of(X,Y) :- child_in_law_of(X,Z), maternal_grandparent_of(X,Y), son_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- child_in_law_of(Y,X), grandfather_of(X,Z), grandparent_of(X,Z), X != Y, Z != X, Z != Y.
+mother_in_law_of(X,Y) :- child_in_law_of(Y,X), grandmother_of(X,Z), is_male(Y), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- child_in_law_of(Y,X), grandson_of(X,Z), maternal_grandparent_of(Z,X), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- child_in_law_of(Y,X), grandson_of(X,Z), parent_in_law_of(X,Y), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- child_in_law_of(Y,X), husband_of(X,Z), spouse_of(Z,X), X != Y, Z != X, Z != Y.
+mother_in_law_of(X,Y) :- child_in_law_of(Y,X), is_female(X), is_person(Y), X != Y.
+mother_in_law_of(X,Y) :- child_in_law_of(Y,X), is_person(X), mother_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- child_in_law_of(Y,X), is_person(X), uncle_of(X,Z), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- child_in_law_of(Y,X), is_person(Z), nephew_of(X,Z), X != Y, Z != X, Z != Y.
+mother_in_law_of(X,Y) :- child_in_law_of(Y,X), nibling_of(X,Z), niece_of(X,Z), X != Y, Z != X, Z != Y.
+mother_in_law_of(X,Y) :- child_in_law_of(Y,X), parent_in_law_of(X,Y), paternal_grandmother_of(X,Z), X != Y, Z != X, Z != Y.
+mother_in_law_of(X,Y) :- child_in_law_of(Y,X), spouse_of(X,Z), wife_of(X,Z), X != Y, Z != X, Z != Y.
+daughter_of(X,Y) :- child_of(X,Y), is_female(X), is_person(Y), X != Y.
+colleague_of(X,Y) :- colleague_of(X,Z), colleague_of(Y,Z), colleague_of(Z,X), X != Y, Z != X, Z != Y.
+living_in_same_place(X,Y) :- colleague_of(X,Z), colleague_of(Y,Z), colleague_of(Z,X), X != Y, Z != X, Z != Y.
+colleague_of(X,Y) :- colleague_of(Y,X), is_person(X), is_person(Y), X != Y.
+living_in(X,Y) :- colleague_of(Z,X), is_person(X), living_in(Z,Y), X != Y, Z != X, Z != Y.
+child_in_law_of(X,Y) :- daughter_in_law_of(X,Y), is_person(X), is_person(Y), X != Y.
+maternal_aunt_of(X,Y) :- daughter_in_law_of(X,Z), is_male(Z), maternal_aunt_or_uncle_of(X,Y), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- daughter_in_law_of(X,Z), is_person(Z), nibling_of(Y,X), X != Y, Z != X, Z != Y.
+grandmother_of(X,Y) :- daughter_in_law_of(X,Z), is_person(Z), paternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+paternal_grandmother_of(X,Y) :- daughter_in_law_of(X,Z), is_person(Z), paternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+daughter_in_law_of(X,Y) :- daughter_in_law_of(X,Z), mother_in_law_of(Y,X), mother_in_law_of(Z,X), X != Y, Z != X, Z != Y.
+sister_in_law_of(X,Y) :- daughter_in_law_of(X,Z), parent_in_law_of(Z,X), sibling_in_law_of(X,Y), X != Y, Z != X, Z != Y.
+wife_of(X,Y) :- daughter_in_law_of(X,Z), parent_in_law_of(Z,X), spouse_of(X,Y), X != Y, Z != X, Z != Y.
+mother_in_law_of(X,Y) :- daughter_in_law_of(Y,X), grandchild_of(X,Z), granddaughter_of(X,Z), X != Y, Z != X, Z != Y.
+parent_in_law_of(X,Y) :- daughter_in_law_of(Y,X), is_person(X), is_person(Y), X != Y.
+grandmother_of(X,Y) :- daughter_in_law_of(Z,X), grandparent_of(X,Y), mother_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- father_in_law_of(X,Z), grandparent_of(X,Y), is_person(X), X != Y, Z != X, Z != Y.
+grandson_of(X,Y) :- father_in_law_of(X,Z), grandparent_of(Y,X), is_person(X), X != Y, Z != X, Z != Y.
+husband_of(X,Y) :- father_in_law_of(X,Z), is_female(Z), spouse_of(Y,X), X != Y, Z != X, Z != Y.
+husband_of(X,Y) :- father_in_law_of(X,Z), is_male(Z), spouse_of(Y,X), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- father_in_law_of(X,Z), is_person(Z), nibling_of(X,Y), X != Y, Z != X, Z != Y.
+brother_of(X,Y) :- father_in_law_of(X,Z), parent_in_law_of(X,Z), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+husband_of(X,Y) :- father_in_law_of(X,Z), parent_in_law_of(X,Z), spouse_of(Y,X), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- father_in_law_of(Y,X), is_person(Y), uncle_of(X,Z), X != Y, Z != X, Z != Y.
+grandson_of(X,Y) :- grandchild_of(X,Y), grandfather_of(Y,X), husband_of(X,Z), X != Y, Z != X, Z != Y.
+granddaughter_of(X,Y) :- grandchild_of(X,Y), grandmother_of(X,Z), grandparent_of(X,Z), X != Y, Z != X, Z != Y.
+grandson_of(X,Y) :- grandchild_of(X,Y), grandparent_of(Y,X), nephew_of(X,Z), X != Y, Z != X, Z != Y.
+granddaughter_of(X,Y) :- grandchild_of(X,Y), grandparent_of(Y,X), paternal_aunt_of(X,Z), X != Y, Z != X, Z != Y.
+grandson_of(X,Y) :- grandchild_of(X,Y), husband_of(X,Z), husband_of(Z,X), X != Y, Z != X, Z != Y.
+grandson_of(X,Y) :- grandchild_of(X,Y), is_male(X), is_person(Y), X != Y.
+granddaughter_of(X,Y) :- grandchild_of(X,Y), is_person(Y), sister_of(X,Z), X != Y, Z != X, Z != Y.
+granddaughter_of(X,Y) :- grandchild_of(X,Y), wife_of(X,Z), wife_of(Z,X), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- grandchild_of(X,Z), grandson_of(X,Z), son_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+husband_of(X,Y) :- grandchild_of(X,Z), grandson_of(X,Z), spouse_of(X,Y), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- grandchild_of(Y,X), grandchild_of(Z,X), grandfather_of(X,Z), X != Y, Z != X, Z != Y.
+grandmother_of(X,Y) :- grandchild_of(Y,X), grandparent_of(X,Y), paternal_aunt_of(X,Z), X != Y, Z != X, Z != Y.
+paternal_grandfather_of(X,Y) :- grandchild_of(Y,X), husband_of(X,Z), paternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+grandmother_of(X,Y) :- grandchild_of(Y,X), is_female(X), is_person(X), X != Y.
+grandfather_of(X,Y) :- grandchild_of(Y,X), is_male(X), is_person(X), X != Y.
+maternal_grandfather_of(X,Y) :- grandchild_of(Y,X), maternal_grandparent_of(X,Y), nephew_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_grandfather_of(X,Y) :- grandchild_of(Y,X), maternal_grandparent_of(X,Y), paternal_uncle_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_aunt_or_uncle_of(X,Y) :- grandchild_of(Y,Z), niece_of(Y,X), no_daughters(Z), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- grandchild_of(Z,X), grandmother_of(X,Z), nibling_of(Y,X), X != Y, Z != X, Z != Y.
+paternal_grandmother_of(X,Y) :- grandchild_of(Z,X), grandmother_of(X,Z), paternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- grandchild_of(Z,X), grandmother_of(X,Z), uncle_of(Y,X), X != Y, Z != X, Z != Y.
+maternal_uncle_of(X,Y) :- grandchild_of(Z,X), maternal_aunt_or_uncle_of(X,Y), paternal_grandfather_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_grandmother_of(X,Y) :- granddaughter_of(X,Z), granddaughter_of(Y,X), maternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+wife_of(X,Y) :- granddaughter_of(X,Z), is_male(Y), spouse_of(Y,X), X != Y, Z != X, Z != Y.
+sister_in_law_of(X,Y) :- granddaughter_of(X,Z), is_person(X), sibling_in_law_of(X,Y), X != Y, Z != X, Z != Y.
+wife_of(X,Y) :- granddaughter_of(X,Z), is_person(X), wife_of(Y,X), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- granddaughter_of(X,Z), is_person(Y), paternal_aunt_or_uncle_of(Y,X), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- granddaughter_of(X,Z), no_sisters(Z), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+paternal_grandmother_of(X,Y) :- granddaughter_of(Y,X), paternal_grandparent_of(X,Y), sister_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_uncle_of(X,Y) :- grandfather_of(X,Z), grandparent_of(X,Z), maternal_aunt_or_uncle_of(X,Y), X != Y, Z != X, Z != Y.
+maternal_grandfather_of(X,Y) :- grandfather_of(X,Z), is_person(Z), maternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- grandfather_of(X,Z), is_person(Z), sibling_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- grandfather_of(X,Z), maternal_grandparent_of(X,Z), parent_in_law_of(X,Y), X != Y, Z != X, Z != Y.
+grandchild_of(X,Y) :- grandfather_of(Y,X), is_person(X), is_person(Y), X != Y.
+grandparent_of(X,Y) :- grandmother_of(X,Y), is_person(X), is_person(Y), X != Y.
+maternal_grandmother_of(X,Y) :- grandmother_of(X,Y), maternal_grandparent_of(X,Y), paternal_aunt_or_uncle_of(Y,Z), X != Y, Z != X, Z != Y.
+paternal_grandmother_of(X,Y) :- grandmother_of(X,Y), paternal_grandparent_of(X,Y), uncle_of(Z,Y), X != Y, Z != X, Z != Y.
+wife_of(X,Y) :- grandmother_of(X,Z), husband_of(Y,X), is_female(Z), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- grandmother_of(X,Z), is_person(X), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- grandmother_of(X,Z), is_person(Z), paternal_aunt_or_uncle_of(Y,X), X != Y, Z != X, Z != Y.
+maternal_aunt_of(X,Y) :- grandmother_of(X,Z), maternal_aunt_or_uncle_of(X,Y), nephew_of(Y,X), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- grandmother_of(X,Z), maternal_aunt_or_uncle_of(Y,X), nibling_of(X,Y), X != Y, Z != X, Z != Y.
+wife_of(X,Y) :- grandmother_of(X,Z), maternal_grandparent_of(X,Z), spouse_of(X,Y), X != Y, Z != X, Z != Y.
+paternal_grandmother_of(X,Y) :- grandmother_of(X,Z), paternal_grandparent_of(X,Y), paternal_grandparent_of(X,Z), X != Y, Z != X, Z != Y.
+grandson_of(X,Y) :- grandmother_of(Y,X), grandson_of(X,Z), is_female(Y), X != Y, Z != X, Z != Y.
+grandson_of(X,Y) :- grandmother_of(Y,X), husband_of(X,Z), is_female(Y), X != Y, Z != X, Z != Y.
+grandchild_of(X,Y) :- grandmother_of(Y,X), is_person(X), is_person(Y), X != Y.
+grandfather_of(X,Y) :- grandparent_of(X,Y), is_male(X), is_person(X), X != Y.
+paternal_grandparent_of(X,Y) :- grandparent_of(X,Y), is_person(X), no_daughters(X), X != Y.
+maternal_grandparent_of(X,Y) :- grandparent_of(X,Y), is_person(X), no_sons(X), X != Y.
+grandfather_of(X,Y) :- grandparent_of(X,Y), is_person(Y), uncle_of(X,Z), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- grandparent_of(X,Y), is_person(Z), paternal_uncle_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_grandmother_of(X,Y) :- grandparent_of(X,Y), maternal_aunt_of(X,Z), maternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+maternal_grandmother_of(X,Y) :- grandparent_of(X,Y), maternal_grandparent_of(X,Y), wife_of(X,Z), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- grandparent_of(X,Y), maternal_uncle_of(X,Z), niece_of(Z,X), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- grandparent_of(X,Y), parent_in_law_of(Z,X), son_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+paternal_grandmother_of(X,Y) :- grandparent_of(X,Y), paternal_grandparent_of(X,Y), wife_of(X,Z), X != Y, Z != X, Z != Y.
+paternal_grandfather_of(X,Y) :- grandparent_of(X,Z), maternal_grandfather_of(X,Z), paternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- grandparent_of(X,Z), maternal_grandmother_of(X,Z), nibling_of(Y,X), X != Y, Z != X, Z != Y.
+husband_of(X,Y) :- grandparent_of(X,Z), paternal_grandfather_of(X,Z), spouse_of(Y,X), X != Y, Z != X, Z != Y.
+sister_in_law_of(X,Y) :- grandparent_of(X,Z), paternal_grandmother_of(X,Z), sibling_in_law_of(X,Y), X != Y, Z != X, Z != Y.
+granddaughter_of(X,Y) :- grandparent_of(Y,X), is_female(X), is_person(X), X != Y.
+grandson_of(X,Y) :- grandparent_of(Y,X), is_male(X), is_person(Y), X != Y.
+grandson_of(X,Y) :- grandparent_of(Y,X), is_person(X), son_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+grandson_of(X,Y) :- grandparent_of(Y,X), is_person(X), uncle_of(X,Z), X != Y, Z != X, Z != Y.
+grandson_of(X,Y) :- grandparent_of(Y,X), paternal_grandparent_of(Y,X), uncle_of(X,Z), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- grandparent_of(Z,X), grandson_of(X,Z), sibling_in_law_of(X,Y), X != Y, Z != X, Z != Y.
+brother_of(X,Y) :- grandson_of(X,Z), is_female(Y), sister_of(Y,X), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- grandson_of(X,Z), is_person(X), nibling_of(X,Y), X != Y, Z != X, Z != Y.
+maternal_grandfather_of(X,Y) :- grandson_of(X,Z), is_person(Z), maternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- grandson_of(Y,X), maternal_grandparent_of(X,Y), uncle_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_grandfather_of(X,Y) :- grandson_of(Y,X), maternal_grandparent_of(X,Y), uncle_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_uncle_of(X,Y) :- husband_of(X,Z), is_person(X), maternal_aunt_or_uncle_of(X,Y), X != Y, Z != X, Z != Y.
+maternal_grandfather_of(X,Y) :- husband_of(X,Z), is_person(X), maternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- husband_of(X,Z), sibling_in_law_of(X,Y), spouse_of(Z,X), X != Y, Z != X, Z != Y.
+brother_of(X,Y) :- husband_of(X,Z), sibling_in_law_of(Y,Z), sibling_of(X,Y), X != Y, Z != X, Z != Y.
+wife_of(X,Y) :- husband_of(Y,X), is_person(Z), sister_of(X,Z), X != Y, Z != X, Z != Y.
+paternal_aunt_of(X,Y) :- husband_of(Z,X), paternal_aunt_or_uncle_of(X,Y), wife_of(X,Z), X != Y, Z != X, Z != Y.
+daughter_in_law_of(X,Y) :- is_female(X), is_person(X), parent_in_law_of(Y,X), X != Y.
+aunt_of(X,Y) :- is_female(X), is_person(X), paternal_aunt_or_uncle_of(X,Y), X != Y.
+paternal_aunt_of(X,Y) :- is_female(X), is_person(X), paternal_aunt_or_uncle_of(X,Y), X != Y.
+wife_of(X,Y) :- is_female(X), is_person(X), spouse_of(X,Y), X != Y.
+aunt_of(X,Y) :- is_female(X), is_person(Y), maternal_aunt_or_uncle_of(X,Y), X != Y.
+maternal_aunt_of(X,Y) :- is_female(X), is_person(Y), maternal_aunt_or_uncle_of(X,Y), X != Y.
+grandmother_of(X,Y) :- is_female(X), is_person(Y), paternal_grandparent_of(X,Y), X != Y.
+paternal_grandmother_of(X,Y) :- is_female(X), is_person(Y), paternal_grandparent_of(X,Y), X != Y.
+sister_in_law_of(X,Y) :- is_female(X), is_person(Y), sibling_in_law_of(Y,X), X != Y.
+sister_of(X,Y) :- is_female(X), is_person(Y), sibling_of(X,Y), X != Y.
+sister_of(X,Y) :- is_female(X), is_person(Y), sibling_of(Y,X), X != Y.
+wife_of(X,Y) :- is_female(X), is_person(Y), spouse_of(Y,X), X != Y.
+daughter_of(X,Y) :- is_female(X), living_in(X,Z), parent_of(Y,X), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- is_female(Y), nibling_of(X,Y), son_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- is_female(Y), sister_in_law_of(Y,X), son_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_grandmother_of(X,Y) :- is_female(Z), maternal_grandparent_of(X,Y), sister_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- is_female(Z), sibling_in_law_of(X,Y), son_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_uncle_of(X,Y) :- is_male(X), is_person(X), maternal_aunt_or_uncle_of(X,Y), X != Y.
+uncle_of(X,Y) :- is_male(X), is_person(X), nibling_of(Y,X), X != Y.
+father_in_law_of(X,Y) :- is_male(X), is_person(X), parent_in_law_of(X,Y), X != Y.
+son_in_law_of(X,Y) :- is_male(X), is_person(X), parent_in_law_of(Y,X), X != Y.
+uncle_of(X,Y) :- is_male(X), is_person(X), paternal_aunt_or_uncle_of(X,Y), X != Y.
+brother_in_law_of(X,Y) :- is_male(X), is_person(X), sibling_in_law_of(X,Y), X != Y.
+brother_in_law_of(X,Y) :- is_male(X), is_person(X), sibling_in_law_of(Y,X), X != Y.
+brother_of(X,Y) :- is_male(X), is_person(X), sibling_of(Y,X), X != Y.
+husband_of(X,Y) :- is_male(X), is_person(X), spouse_of(Y,X), X != Y.
+uncle_of(X,Y) :- is_male(X), is_person(Y), maternal_aunt_or_uncle_of(X,Y), X != Y.
+grandfather_of(X,Y) :- is_male(X), is_person(Y), maternal_grandparent_of(X,Y), X != Y.
+nephew_of(X,Y) :- is_male(X), is_person(Y), nibling_of(X,Y), X != Y.
+grandfather_of(X,Y) :- is_male(X), is_person(Y), paternal_grandparent_of(X,Y), X != Y.
+paternal_grandfather_of(X,Y) :- is_male(X), is_person(Y), paternal_grandparent_of(X,Y), X != Y.
+child_of(X,Y) :- is_male(X), is_person(Y), son_of(X,Y), X != Y.
+husband_of(X,Y) :- is_male(X), is_person(Y), spouse_of(X,Y), X != Y.
+mother_in_law_of(X,Y) :- is_male(Y), paternal_grandmother_of(X,Z), son_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- is_male(Y), sibling_in_law_of(X,Y), son_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+aunt_or_uncle_of(X,Y) :- is_person(X), is_person(Y), maternal_aunt_or_uncle_of(X,Y), X != Y.
+nibling_of(X,Y) :- is_person(X), is_person(Y), maternal_aunt_or_uncle_of(Y,X), X != Y.
+grandmother_of(X,Y) :- is_person(X), is_person(Y), maternal_grandmother_of(X,Y), X != Y.
+grandparent_of(X,Y) :- is_person(X), is_person(Y), maternal_grandmother_of(X,Y), X != Y.
+nibling_of(X,Y) :- is_person(X), is_person(Y), nephew_of(X,Y), X != Y.
+grandparent_of(X,Y) :- is_person(X), is_person(Y), paternal_grandparent_of(X,Y), X != Y.
+grandchild_of(X,Y) :- is_person(X), is_person(Y), paternal_grandparent_of(Y,X), X != Y.
+sibling_of(X,Y) :- is_person(X), is_person(Y), sister_of(X,Y), X != Y.
+child_in_law_of(X,Y) :- is_person(X), is_person(Y), son_in_law_of(X,Y), X != Y.
+spouse_of(X,Y) :- is_person(X), is_person(Y), wife_of(X,Y), X != Y.
+spouse_of(X,Y) :- is_person(X), is_person(Y), wife_of(Y,X), X != Y.
+Not_living_in(X,Y) :- is_person(X), is_place(Y), living_in(X,Z), X != Y, Z != X, Z != Y.
+child_of(X,Y) :- is_person(X), living_in(Y,Z), parent_of(Y,X), X != Y, Z != X, Z != Y.
+maternal_grandmother_of(X,Y) :- is_person(X), maternal_grandparent_of(X,Y), paternal_grandmother_of(X,Z), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- is_person(X), nibling_of(Y,X), sister_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+paternal_aunt_of(X,Y) :- is_person(X), niece_of(X,Z), paternal_aunt_or_uncle_of(X,Y), X != Y, Z != X, Z != Y.
+living_in_same_place(X,Y) :- is_person(X), school_mates_with(X,Z), school_mates_with(Y,Z), X != Y, Z != X, Z != Y.
+sibling_in_law_of(X,Y) :- is_person(X), sibling_of(Y,Z), spouse_of(Z,X), X != Y, Z != X, Z != Y.
+sibling_in_law_of(X,Y) :- is_person(X), sibling_of(Z,X), spouse_of(Y,Z), X != Y, Z != X, Z != Y.
+sibling_in_law_of(X,Y) :- is_person(X), sibling_of(Z,X), wife_of(Y,Z), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- is_person(X), son_in_law_of(X,Z), uncle_of(Y,X), X != Y, Z != X, Z != Y.
+maternal_aunt_of(X,Y) :- is_person(Y), maternal_aunt_or_uncle_of(X,Y), maternal_grandmother_of(X,Z), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- is_person(Y), maternal_grandmother_of(X,Z), nibling_of(X,Y), X != Y, Z != X, Z != Y.
+paternal_grandfather_of(X,Y) :- is_person(Y), maternal_uncle_of(X,Z), paternal_grandparent_of(X,Y), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- is_person(Y), nephew_of(X,Z), sibling_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- is_person(Y), nibling_of(X,Y), sister_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+nephew_of(X,Y) :- is_person(Y), nibling_of(X,Y), uncle_of(X,Z), X != Y, Z != X, Z != Y.
+sister_in_law_of(X,Y) :- is_person(Y), niece_of(X,Z), sibling_in_law_of(X,Y), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- is_person(Y), niece_of(X,Z), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- is_person(Y), parent_in_law_of(X,Y), paternal_grandfather_of(X,Z), X != Y, Z != X, Z != Y.
+wife_of(X,Y) :- is_person(Y), paternal_grandmother_of(X,Z), spouse_of(X,Y), X != Y, Z != X, Z != Y.
+paternal_grandfather_of(X,Y) :- is_person(Y), paternal_grandparent_of(X,Y), son_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- is_person(Y), sibling_of(X,Y), wife_of(X,Z), X != Y, Z != X, Z != Y.
+sibling_in_law_of(X,Y) :- is_person(Y), sibling_of(Y,Z), spouse_of(X,Z), X != Y, Z != X, Z != Y.
+sibling_in_law_of(X,Y) :- is_person(Y), sibling_of(Z,Y), spouse_of(Z,X), X != Y, Z != X, Z != Y.
+sister_in_law_of(X,Y) :- is_person(Z), maternal_grandmother_of(X,Z), sister_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- is_person(Z), mother_in_law_of(X,Z), nibling_of(Y,X), X != Y, Z != X, Z != Y.
+sister_in_law_of(X,Y) :- is_person(Z), mother_in_law_of(X,Z), sibling_in_law_of(X,Y), X != Y, Z != X, Z != Y.
+wife_of(X,Y) :- is_person(Z), mother_in_law_of(X,Z), spouse_of(Y,X), X != Y, Z != X, Z != Y.
+husband_of(X,Y) :- is_person(Z), nephew_of(X,Z), spouse_of(X,Y), X != Y, Z != X, Z != Y.
+grandfather_of(X,Y) :- is_person(Z), paternal_grandparent_of(X,Y), paternal_uncle_of(X,Z), X != Y, Z != X, Z != Y.
+paternal_grandfather_of(X,Y) :- is_person(Z), paternal_grandparent_of(X,Y), paternal_uncle_of(X,Z), X != Y, Z != X, Z != Y.
+sister_in_law_of(X,Y) :- is_person(Z), sibling_in_law_of(X,Y), sister_of(X,Z), X != Y, Z != X, Z != Y.
+sister_in_law_of(X,Y) :- is_person(Z), sibling_in_law_of(X,Y), wife_of(X,Z), X != Y, Z != X, Z != Y.
+sibling_in_law_of(X,Y) :- is_person(Z), sibling_of(X,Z), spouse_of(Y,Z), X != Y, Z != X, Z != Y.
+sibling_in_law_of(X,Y) :- is_person(Z), sister_of(Z,Y), spouse_of(Z,X), X != Y, Z != X, Z != Y.
+school_mates_with(X,Y) :- living_in_same_place(X,Z), school_mates_with(Y,Z), school_mates_with(Z,X), X != Y, Z != X, Z != Y.
+maternal_aunt_of(X,Y) :- maternal_aunt_or_uncle_of(X,Y), mother_in_law_of(X,Z), nibling_of(Y,X), X != Y, Z != X, Z != Y.
+maternal_uncle_of(X,Y) :- maternal_aunt_or_uncle_of(X,Y), nibling_of(Y,X), paternal_uncle_of(X,Z), X != Y, Z != X, Z != Y.
+maternal_aunt_of(X,Y) :- maternal_aunt_or_uncle_of(X,Y), nibling_of(Y,X), sister_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- mother_in_law_of(X,Z), nibling_of(X,Y), parent_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- mother_in_law_of(X,Z), parent_in_law_of(X,Z), sister_of(Y,X), X != Y, Z != X, Z != Y.
+brother_of(X,Y) :- nephew_of(X,Z), sibling_of(X,Y), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+niece_of(X,Y) :- nibling_of(X,Y), sibling_of(X,Z), sister_of(X,Z), X != Y, Z != X, Z != Y.
+aunt_of(X,Y) :- nibling_of(Y,X), no_brothers(Z), sibling_of(X,Z), X != Y, Z != X, Z != Y.
+paternal_aunt_of(X,Y) :- nibling_of(Y,X), paternal_aunt_or_uncle_of(X,Y), paternal_grandmother_of(X,Z), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- nibling_of(Z,X), sibling_in_law_of(Y,X), uncle_of(X,Z), X != Y, Z != X, Z != Y.
+brother_of(X,Y) :- nibling_of(Z,X), sibling_of(X,Y), uncle_of(X,Z), X != Y, Z != X, Z != Y.
+brother_in_law_of(X,Y) :- no_sisters(Z), sibling_in_law_of(Y,X), sibling_of(X,Z), X != Y, Z != X, Z != Y.
+son_in_law_of(X,Y) :- parent_in_law_of(Y,X), parent_in_law_of(Z,X), son_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+father_in_law_of(X,Y) :- parent_in_law_of(Z,X), son_in_law_of(X,Z), son_in_law_of(Y,X), X != Y, Z != X, Z != Y.
+husband_of(X,Y) :- parent_in_law_of(Z,X), son_in_law_of(X,Z), spouse_of(Y,X), X != Y, Z != X, Z != Y.
+nibling_of(X,Y) :- parent_of(Z,X), sibling_in_law_of(Y,Z), sibling_in_law_of(Z,Y), X != Y, Z != X, Z != Y.
+brother_of(X,Y) :- paternal_aunt_or_uncle_of(X,Z), paternal_uncle_of(X,Z), sibling_of(Y,X), X != Y, Z != X, Z != Y.
+sister_in_law_of(X,Y) :- sibling_in_law_of(X,Z), sibling_in_law_of(Y,X), sister_in_law_of(X,Z), X != Y, Z != X, Z != Y.
+sister_of(X,Y) :- sibling_of(X,Y), sibling_of(Z,X), sister_of(X,Z), X != Y, Z != X, Z != Y.

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info/
+
+# Environments and tool caches
+.venv/
+.ruff_cache/
+.pytest_cache/
+.jax_cache/
+
+# Fetched datasets (CLUTRR and NoRA are downloaded by run.py, never committed)
+data/
+
+# Run logs
+logs/
+
+# Figures drawn by tools/figures.py
+figures/
+
+# Local only
+.claude/
+/*.log

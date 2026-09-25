@@ -1,0 +1,84 @@
+[project]
+name = "trainshort-reasonlong"
+version = "0.1.0"
+description = "Released code and results for the paper Train Short, Reason Long: Compositional Generalization via Frozen Holographic Memory"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "Apache-2.0"
+authors = [{ name = "David Wenske" }]
+dependencies = [
+    "jax>=0.11.1",
+    "jaxtyping>=0.3.11",
+    "numpy>=2.5.2",
+    "optax>=0.2.8",
+    "scipy>=1.18.1",
+]
+
+# CPU is the default runtime. The sequence models and NoRA's controllers were trained
+# on an NVIDIA GPU: `uv sync --extra cuda`.
+[project.optional-dependencies]
+cuda = ["jax[cuda13]>=0.11.1"]
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.39.10",
+    "pre-commit>=4.6.2",
+    "pytest>=9.1.1",
+    "ruff>=0.16.5",
+    "scipy-stubs>=1.18.1.1",
+    "vulture>=2.16",
+]
+figures = [
+    "matplotlib>=3.11.2",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "D", "UP", "B", "C4", "SIM", "RUF", "PT",
+    "PERF", "LOG", "G", "RET", "PLC", "PIE", "FURB", "PTH", "TC", "ANN",
+]
+ignore = [
+    "D107",    # __init__ docstring optional; the class docstring covers it
+    "D203",    # conflicts with D211
+    "D213",    # conflicts with D212
+    # jaxtyping shape annotations are strings ruff cannot parse; basedpyright
+    # still catches genuinely undefined names
+    "F722",
+    "F821",
+    "UP037",
+    "TC002",   # jaxtyping imports must exist at runtime
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = true
+
+[tool.basedpyright]
+pythonVersion = "3.14"
+pythonPlatform = "Linux"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
+include = ["src", "tests"]
+allowedUntypedLibraries = ["optax"]
+
+[[tool.basedpyright.executionEnvironments]]
+root = "tests"
+extraPaths = ["src"]
+reportUnknownMemberType = "none"
+reportUnknownVariableType = "none"
+reportUnknownArgumentType = "none"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
+pythonpath = ["src"]
+markers = [
+    "slow: reproduction and training tests, deselect with -m 'not slow'",
+]

@@ -1,0 +1,9 @@
+:- Not_living_in(X,Z), living_in(X,Z), Z != X.
+:- colleague_of(X,Z), school_mates_with(Y,X), X != Y, Z != X, Z != Y.
+:- is_female(Y), parent_of(Y,X), X != Y.
+:- spouse_of(Z,Y), wife_of(X,Y), X != Y, Z != X, Z != Y.
+:- grandparent_of(Z,X), school_mates_with(Y,Z), X != Y, Z != X, Z != Y.
+:- school_mates_with(Y,X), spouse_of(X,Z), X != Y, Z != X, Z != Y.
+:- aunt_of(X,Y), sister_in_law_of(X,Y), X != Y.
+:- child_of(Z,X), is_male(X), Z != X.
+:- brother_of(Z,X), mother_in_law_of(Z,Y), X != Y, Z != X, Z != Y.

@@ -1,0 +1,8 @@
+experiment,short_seconds,long_seconds,seconds_per_step
+possession/text-transformer,34.9,102.1,0.1343
+possession/event-transformer,8.3,21.9,0.0271
+possession/event-transformer-randomized-positions,8.7,22.3,0.0272
+possession/deltanet,24.1,66.5,0.0848
+possession/lstm,11.5,32.9,0.0429
+clutrr-count/transformer,11.2,30.6,0.0388
+clutrr-label/transformer,12.6,34.9,0.0445

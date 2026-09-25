@@ -1,0 +1,16 @@
+Copyright 2026 David Wenske
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use the files in this repository except in compliance
+with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+The CLUTRR corpus is not included in this repository. It is
+distributed separately under CC BY-NC 4.0 and is fetched at use time
+by `run.py fetch-clutrr`; see the repository documentation.
+
+The NoRA benchmark is not included in this repository. It is
+distributed separately under CC BY-NC 2.0 (Hugging Face `axd353/NoRA`)
+and is fetched at use time by `run.py fetch-nora`; see the repository
+documentation.
